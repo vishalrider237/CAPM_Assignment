@@ -1,0 +1,47 @@
+############################################################
+# 1️⃣ Create Product
+POST http://localhost:4004/odata/v4/inventory/Products
+Content-Type: application/json
+
+{
+    "ID": "01234567-89ab-cdef-0123-456789abc008",
+    "name": "USB-C Charger",
+    "category": "Electronics",
+    "price": 30.00,
+    "stock": 100,
+    "supplier_ID": "1004"
+}
+
+############################################################
+# 2️⃣ Get All Products
+GET http://localhost:4004/odata/v4/inventory/Products
+Accept: application/json
+
+############################################################
+# 3️⃣ Fetch Supplier for Product
+POST http://localhost:4004/odata/v4/inventory/fetchSupplier
+Content-Type: application/json
+
+{
+    "productID": "01234567-89ab-cdef-0123-456789abc008"
+}
+
+############################################################
+# 4️⃣ Add Stock to Product
+POST http://localhost:4004/odata/v4/inventory/addStock
+Content-Type: application/json
+
+{
+    "productID": "01234567-89ab-cdef-0123-456789abc008",
+    "quantity": 20
+}
+
+############################################################
+# 5️⃣ Remove Stock from Product
+POST http://localhost:4004/odata/v4/inventory/removeStock
+Content-Type: application/json
+
+{
+    "productID": "01234567-89ab-cdef-0123-456789abc008",
+    "quantity": 10
+}
